@@ -1,0 +1,72 @@
+@prefix : <http://example.org/counsel#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Classes
+:Student a owl:Class .
+:StudentConcern a owl:Class .
+:AcademicConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:WellbeingConcern a owl:Class ; rdfs:subClassOf :StudentConcern .
+:SupportResource a owl:Class .
+:GuidanceDocument a owl:Class ; rdfs:subClassOf :SupportResource .
+:ReferralService a owl:Class ; rdfs:subClassOf :SupportResource .
+
+# Properties
+:hasConcern a owl:ObjectProperty ; rdfs:domain :Student ; rdfs:range :StudentConcern .
+:supportedBy a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :SupportResource .
+:recommendsResource a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :GuidanceDocument .
+:requiresReferral a owl:ObjectProperty ; rdfs:domain :StudentConcern ; rdfs:range :ReferralService .
+:applicableConcern a owl:ObjectProperty ; owl:inverseOf :supportedBy .
+:title a owl:DatatypeProperty .
+:description a owl:DatatypeProperty .
+:source a owl:DatatypeProperty .
+:eligibility a owl:DatatypeProperty .
+:keyword a owl:DatatypeProperty .
+
+# Guidance documents
+:StudyDoc a :GuidanceDocument ; :title "Study planning guide" ; :source "study.txt" ;
+  :description "Weekly planning and revision" ; :eligibility "All undergraduates" .
+:StressDoc a :GuidanceDocument ; :title "Exam stress guide" ; :source "stress.txt" ;
+  :description "Managing exam pressure" ; :eligibility "All undergraduates" .
+:AdjustDoc a :GuidanceDocument ; :title "Settling in guide" ; :source "adjust.txt" ;
+  :description "Adjusting to university" ; :eligibility "New students" .
+:SupportDoc a :GuidanceDocument ; :title "University support services" ; :source "uni_support.txt" ;
+  :description "Counselling and advising information" ; :eligibility "Registered students" .
+:KDUStudyDoc a :GuidanceDocument ; :title "KDU study information" ; :source "uni_study.txt" ;
+  :description "KDU institutional information" ; :eligibility "KDU students" .
+:KDUStressDoc a :GuidanceDocument ; :title "KDU stress information" ; :source "uni_stress.txt" ;
+  :description "KDU institutional information" ; :eligibility "KDU students" .
+:KDUAdjustDoc a :GuidanceDocument ; :title "KDU adjustment information" ; :source "uni_adjust.txt" ;
+  :description "KDU institutional information" ; :eligibility "KDU students" .
+
+# Referral services
+:Helpline1926 a :ReferralService ; :title "National Mental Health Helpline: 1926" ;
+  :description "NIMH, Sri Lanka, 24 hours" ; :source "https://findahelpline.com/organizations/1926-national-mental-health-helpline" .
+:CCCline a :ReferralService ; :title "CCCline: 1333" ;
+  :description "Crisis support line, 24 hours" ; :source "https://www.therapyroute.com/article/suicide-hotlines-and-crisis-lines-in-sri-lanka" .
+:KDUHospital a :ReferralService ; :title "University Hospital KDU (24 hours): 011 2044555" ;
+  :description "Werahera" ; :source "https://uhkdu.lk/contact-us/" .
+
+# Student concerns
+:StudyPlanning a :AcademicConcern ; rdfs:label "study planning" ;
+  :keyword "study", "assignment", "deadline", "time management", "fail", "gpa", "revision", "timetable", "falling behind", "lecture" ;
+  :supportedBy :StudyDoc, :KDUStudyDoc ; :recommendsResource :StudyDoc, :KDUStudyDoc .
+:ExamStress a :WellbeingConcern ; rdfs:label "examination stress" ;
+  :keyword "exam", "stress", "anxious", "nervous", "panic", "worried about test", "pressure", "can't sleep" ;
+  :supportedBy :StressDoc, :KDUStressDoc ; :recommendsResource :StressDoc, :KDUStressDoc .
+:Adjustment a :WellbeingConcern ; rdfs:label "university adjustment" ;
+  :keyword "lonely", "homesick", "friends", "new to university", "adjust", "alone", "miss home", "miss my family", "settle", "settling" ;
+  :supportedBy :AdjustDoc, :KDUAdjustDoc ; :recommendsResource :AdjustDoc, :KDUAdjustDoc .
+:SupportServices a :StudentConcern ; rdfs:label "university support services" ;
+  :keyword "counsel", "advisor", "adviser", "advising", "support service", "financial", "scholarship" ;
+  :supportedBy :SupportDoc ; :recommendsResource :SupportDoc .
+:CrisisRisk a :WellbeingConcern ; rdfs:label "crisis risk" ;
+  :keyword "ending my life", "ending it all", "end my own life", "take my life", "taking my life",
+    "suicide", "suicidal", "kill myself", "end my life", "want to die", "self-harm", "self harm",
+    "hurt myself", "harm myself", "cut myself", "killing myself", "end it all", "don't want to live",
+    "do not want to live", "no reason to live", "better off without me", "can't go on", "cannot go on",
+    "hurt someone", "kill someone" ;
+  :requiresReferral :Helpline1926, :CCCline, :KDUHospital .
+
+# Example student
+:ExampleStudent a :Student ; :hasConcern :ExamStress, :StudyPlanning .
