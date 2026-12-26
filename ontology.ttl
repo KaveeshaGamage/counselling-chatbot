@@ -49,16 +49,16 @@
 
 # Student concerns
 :StudyPlanning a :AcademicConcern ; rdfs:label "study planning" ;
-  :keyword "study", "assignment", "deadline", "time management", "fail", "gpa", "revision", "timetable", "falling behind", "lecture" ;
+  :keyword "studying", "assignments", "deadlines", "study", "assignment", "deadline", "time management", "fail", "gpa", "revision", "timetable", "falling behind", "lecture" ;
   :supportedBy :StudyDoc, :KDUStudyDoc ; :recommendsResource :StudyDoc, :KDUStudyDoc .
 :ExamStress a :WellbeingConcern ; rdfs:label "examination stress" ;
-  :keyword "exam", "stress", "anxious", "nervous", "panic", "worried about test", "pressure", "can't sleep" ;
+  :keyword "exams", "stressed", "stressful", "exam", "stress", "anxious", "nervous", "panic", "worried about test", "pressure", "can't sleep" ;
   :supportedBy :StressDoc, :KDUStressDoc ; :recommendsResource :StressDoc, :KDUStressDoc .
 :Adjustment a :WellbeingConcern ; rdfs:label "university adjustment" ;
   :keyword "lonely", "homesick", "friends", "new to university", "adjust", "alone", "miss home", "miss my family", "settle", "settling" ;
   :supportedBy :AdjustDoc, :KDUAdjustDoc ; :recommendsResource :AdjustDoc, :KDUAdjustDoc .
 :SupportServices a :StudentConcern ; rdfs:label "university support services" ;
-  :keyword "counsel", "advisor", "adviser", "advising", "support service", "financial", "scholarship" ;
+  :keyword "counselling", "counsellor", "counseling", "counselor", "counsel", "advisor", "adviser", "advising", "support service", "financial", "scholarship" ;
   :supportedBy :SupportDoc ; :recommendsResource :SupportDoc .
 :CrisisRisk a :WellbeingConcern ; rdfs:label "crisis risk" ;
   :keyword "ending my life", "ending it all", "end my own life", "take my life", "taking my life",
