@@ -438,8 +438,10 @@ def answer(query, index, use_ontology=True):
     # 10. Sort chunks using adjusted ranking score
     # ----------------------------------------------
 
+    # Only chunks whose ORIGINAL cosine similarity reaches MIN_SCORE
+    # are eligible; the ontology bonus then affects their order only.
     ranked = sorted(
-        range(len(chunks)),
+        [i for i in range(len(chunks)) if scores[i] >= MIN_SCORE],
         key=lambda i: (
             scores[i]
             + (
